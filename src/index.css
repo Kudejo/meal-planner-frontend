@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
+
+  --color-tile: #eff2ea;
+  --color-paper: #ffffff;
+  --color-ink: #1d2b26;
+  --color-soft: #4c5a53;
+  --color-line: #cdd5c9;
+  --color-edge: #74827a;
+  --color-leaf: #1f5140;
+  --color-leaf-dark: #153a2d;
+  --color-leaf-tint: #dde9df;
+  --color-butter: #f4c95d;
+  --color-butter-tint: #fdf2cf;
+  --color-butter-ink: #634500;
+  --color-tomato: #b3261e;
+  --color-tomato-dark: #8c1b15;
+  --color-tomato-tint: #fdebe8;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    /* Keeps focused controls clear of the sticky bars. */
+    scroll-padding-block: 5rem 12rem;
+  }
+  body {
+    @apply bg-tile font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-balance;
+  }
+  button:not(:disabled), label:has(input), summary {
+    cursor: pointer;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::after {
+    content: '';
+    margin: -0.25rem 0.25rem 0 auto;
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+  }
+  details[open] > summary::after {
+    margin-top: 0.25rem;
+    rotate: 225deg;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
+  }
+  main:focus, [tabindex='-1']:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  dialog::backdrop {
+    background: rgb(21 40 32 / 0.55);
+  }
+  ::placeholder {
+    color: var(--color-soft);
+    opacity: 1;
+  }
+}
+
+@utility control {
+  @apply min-h-12 w-full rounded-md border border-edge bg-paper px-3 py-2 text-base text-ink aria-invalid:border-2 aria-invalid:border-tomato disabled:bg-tile;
+}
+
+/* The tea towel: the one bit of pattern in the app. */
+@utility gingham {
+  height: 8px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, rgb(244 201 93 / 0.75) 50%, transparent 50%),
+    linear-gradient(rgb(244 201 93 / 0.75) 50%, transparent 50%);
+  background-size: 8px 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
